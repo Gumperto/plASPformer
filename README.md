@@ -32,4 +32,4 @@ git clone https://github.com/Gumperto/plASPformer.git
 # Attributions
 
 This work is facilitated under the Project Research Fall course at Waseda University's
-[Simo-Serra Laboratory](esslab.jp), under the Faculty of Fundamental Science and Engineering.
+[Simo-Serra Laboratory](https://esslab.jp), under the Faculty of Fundamental Science and Engineering.
