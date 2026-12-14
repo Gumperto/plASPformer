@@ -2,8 +2,12 @@ import os
 from dotenv import load_dotenv
 from clingo.control import Control
 
-from context import Context, on_model
+from context import Context
+from renderer import render
 from files import fetch_script
+
+WIDTH = 15
+HEIGHT = 6
 
 if __name__ == '__main__':
     load_dotenv()
@@ -18,5 +22,9 @@ if __name__ == '__main__':
     # Write the actual clingo script here (specific encodings are lowercase only)
     ctl.add("base", [], f"""{fetch_script(CLINGO_SCRIPT_PATH)}""")
 
-    ctl.ground([("base", [])], context=Context())
-    print(ctl.solve(on_model=on_model))
+    ctl.ground([("base", [])], context=Context(width=WIDTH, height=HEIGHT))
+    
+    with ctl.solve(yield_=True) as handle:
+        for i, model in enumerate(handle):
+            print(f"Solution {i + 1}")
+            render(model.symbols,width=WIDTH,height=HEIGHT,verbose=True)
