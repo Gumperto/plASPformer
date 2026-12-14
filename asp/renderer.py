@@ -27,7 +27,10 @@ def render(symbols, width, height,verbose=False):
         for key in CHARACTER_SET:
             if atom.startswith(key):
                 x, y = parse_atom(atom)
-                tiles[y][x] = CHARACTER_SET[key]
+                if tiles[y][x] == 'P' or tiles[y][x] == '@':
+                    continue
+                else:
+                    tiles[y][x] = CHARACTER_SET[key]
 
     for row in tiles:
         print("".join(str(j) for j in row))
