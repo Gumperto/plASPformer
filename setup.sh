@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+########################
+# Directory management #
+########################
+
+# Base dirs
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+OUTPUT_DIR="$ROOT_DIR/output"
+ASP_DIR="$ROOT_DIR/asp"
+GAME_DIR="$ROOT_DIR/game"
+
+# Important files
+RAW_RESULTS="$OUTPUT_DIR/raw_results.txt"
+PARSED_RESULTS="$OUTPUT_DIR/parsed_results.txt"
+
+# Write to .env
+cat > "$ROOT_DIR/.env" << EOF
+ROOT_DIR=$ROOT_DIR
+OUTPUT_DIR=$OUTPUT_DIR
+ASP_DIR=$ASP_DIR
+GAME_DIR=$GAME_DIR
+
+RAW_RESULTS=$RAW_RESULTS
+PARSED_RESULTS=$PARSED_RESULTS
+EOF
+
+echo "Finished writing directories to .env"

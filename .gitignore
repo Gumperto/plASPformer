@@ -1,3 +1,8 @@
+# Game directories
 game/*
-asp/results.txt
 
+# Results files and env
+output/
+__pycache__/
+*txt
+.env
