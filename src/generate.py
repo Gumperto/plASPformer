@@ -3,17 +3,17 @@ from dotenv import load_dotenv
 from clingo.control import Control
 from clingo.symbol import Function, Number
 
-from context import Context
-from renderer import render
-from files import fetch_script
+from asp.context import Context
+from utils.renderer import render
+from utils.files import fetch_script
 
 def generate_map(width, height, seed=42, rand_freq=0.2, max_step=50, start=None, goal=None):
     load_dotenv()
 
-    ASP_DIR = os.getenv("ASP_DIR")
-    if ASP_DIR is None:
-        raise Exception("ASP_DIR not found! Check if you have run setup.sh!")
-    CLINGO_SCRIPT_PATH = os.path.join(ASP_DIR, "plaspformer.lp")
+    SRC_DIR = os.getenv("SRC_DIR")
+    if SRC_DIR is None:
+        raise Exception("SRC_DIR not found! Check if you have run setup.sh!")
+    CLINGO_SCRIPT_PATH = os.path.join(SRC_DIR, "plaspformer.lp")
 
     ctl = Control(
         arguments=[

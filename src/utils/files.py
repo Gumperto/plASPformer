@@ -15,4 +15,3 @@ def write_results(results):
             f.write(results)
     else:
         raise Exception("No results file found! Check if you have generated the .env file with setup.sh!")
-

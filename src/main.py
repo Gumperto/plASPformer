@@ -1,7 +1,7 @@
+from generate import generate_map
+
 WIDTH = 15
 HEIGHT = 7
-
-from generate import generate_map
 
 if __name__ == '__main__':
     for seed in range(1,4):

@@ -7,7 +7,7 @@
 # Base dirs
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 OUTPUT_DIR="$ROOT_DIR/output"
-ASP_DIR="$ROOT_DIR/asp"
+SRC_DIR="$ROOT_DIR/src"
 GAME_DIR="$ROOT_DIR/game"
 
 # Important files
@@ -19,7 +19,7 @@ PARSED_RESULTS="$OUTPUT_DIR/parsed_results.txt"
 cat > "$ROOT_DIR/.env" << EOF
 ROOT_DIR=$ROOT_DIR
 OUTPUT_DIR=$OUTPUT_DIR
-ASP_DIR=$ASP_DIR
+SRC_DIR=$SRC_DIR
 GAME_DIR=$GAME_DIR
 
 RESULTS=$RESULTS

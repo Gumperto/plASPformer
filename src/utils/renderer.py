@@ -1,6 +1,6 @@
 import re
 
-from files import write_results
+from .files import write_results
 
 CHARACTER_SET = {
     "start": '&',
