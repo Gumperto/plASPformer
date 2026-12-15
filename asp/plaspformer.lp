@@ -19,8 +19,17 @@ on(X,Y,0) :- start(X,Y).
 :- start(X,Y), not solid(X,Y+1).
 
 #program step(t).
-% Can only go forward by 1 right now
+% Forward 1
 reachable(X,Y,t) :- empty(X,Y), solid(X,Y+1), on(X-1,Y,t-1).
+reachable(X,Y,t) :- goal(X,Y), on(X-1,Y,t-1).
+
+% Up 1
+reachable(X,Y,t) :- empty(X,Y), solid(X,Y+1), on(X,Y+1,t-1).
+reachable(X,Y,t) :- goal(X,Y), on(X,Y+1,t-1).
+
+% Up-forward 1 each
+reachable(X,Y,t) :- empty(X,Y), solid(X,Y+1), not solid(X-1,Y), on(X-1,Y+1,t-1).
+reachable(X,Y,t) :- goal(X,Y), not solid(X-1,Y), on(X-1,Y+1,t-1).
 
 % Choose one tile to be on
 1 { on(X,Y,t) : reachable(X,Y,t) } 1.
