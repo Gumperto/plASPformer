@@ -6,7 +6,7 @@ class Context:
         self.width = width
         self.height = height
         if start is None:
-            self.start = (1,self.height - 1 - 2)
+            self.start = (1, self.height - 1 - 2)
         else:
             self.start = start
 

@@ -3,7 +3,7 @@ import re
 from files import write_results
 
 CHARACTER_SET = {
-    "start": 'P',
+    "start": '&',
     "goal": '@',
     "solid": 'O',
     "empty": ' '
@@ -27,7 +27,7 @@ def render(symbols, width, height,verbose=False):
         for key in CHARACTER_SET:
             if atom.startswith(key):
                 x, y = parse_atom(atom)
-                if tiles[y][x] == 'P' or tiles[y][x] == '@':
+                if tiles[y][x] in [CHARACTER_SET["start"], CHARACTER_SET["goal"]]:
                     continue
                 else:
                     tiles[y][x] = CHARACTER_SET[key]
